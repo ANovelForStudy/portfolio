@@ -1,0 +1,31 @@
+{
+  "name": "roman-likhachev-resume",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.9",
+    "@types/node": "^26.6.6",
+    "nuxt": "^4.0.3",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.14"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.69",
+    "@iconify-json/simple-icons": "^1.2.101",
+    "@nuxt/icon": "^2.1.0",
+    "@nuxt/ui": "^4.12.0",
+    "@types/three": "^0.187.0",
+    "@vueuse/nuxt": "^13.9.0",
+    "three": "^0.187.0"
+  }
+}
