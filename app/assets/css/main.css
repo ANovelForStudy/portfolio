@@ -7,14 +7,14 @@
 }
 
 :root {
-  --ink: #0c1220;
-  --muted: #667085;
-  --surface: #f7f9fc;
-  --panel: rgba(255, 255, 255, 0.72);
-  --line: rgba(16, 24, 40, 0.11);
-  --accent: #4263eb;
-  --accent-soft: #e9edff;
-  --glow: rgba(66, 99, 235, 0.2);
+  --ink: #111d36;
+  --muted: #4d5c76;
+  --surface: #f3f6fc;
+  --panel: rgba(255, 255, 255, 0.86);
+  --line: rgba(32, 54, 92, 0.15);
+  --accent: #2f4dc0;
+  --accent-soft: #e5edfc;
+  --glow: rgba(49, 80, 182, 0.17);
 }
 
 .dark {

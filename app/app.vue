@@ -15,7 +15,6 @@ import { english } from "~/data/translations";
 const colorMode = useColorMode();
 const { copy, copied } = useClipboard();
 const mobileMenuOpen = ref(false);
-const heroScene = ref<HTMLElement | null>(null);
 const locale = ref<"ru" | "en">("ru");
 const t = (text?: string) => {
   if (!text) return "";
@@ -72,143 +71,6 @@ const closeMenu = () => {
   mobileMenuOpen.value = false;
 };
 
-onMounted(async () => {
-  const container = heroScene.value;
-  if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const THREE = await import("three");
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0, 16);
-
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-  container.appendChild(renderer.domElement);
-
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#4263eb";
-  const orbitGroup = new THREE.Group();
-  scene.add(orbitGroup);
-
-  const dotTexture = (() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 64;
-    const context = canvas.getContext("2d");
-    if (!context) return null;
-    const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, "rgba(255,255,255,1)");
-    gradient.addColorStop(0.2, "rgba(255,255,255,0.98)");
-    gradient.addColorStop(0.48, "rgba(120,150,255,0.52)");
-    gradient.addColorStop(1, "rgba(66,99,235,0)");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(canvas);
-  })();
-
-  const orbitSpecs = [
-    { a: 3.75, b: 1.28, tilt: new THREE.Euler(0.72, 0.22, -0.34), speed: 0.32, phase: 0.12, size: 0.19 },
-    { a: 2.75, b: 1.82, tilt: new THREE.Euler(-0.48, -0.58, 0.52), speed: -0.44, phase: 2.3, size: 0.15 },
-    { a: 3.2, b: 0.88, tilt: new THREE.Euler(1.04, -0.15, 0.31), speed: 0.22, phase: 4.25, size: 0.12 },
-  ];
-
-  const orbiters = orbitSpecs.map((spec, index) => {
-    const points = Array.from({ length: 129 }, (_, step) => {
-      const angle = (step / 128) * Math.PI * 2;
-      return new THREE.Vector3(spec.a * Math.cos(angle), spec.b * Math.sin(angle), 0).applyEuler(spec.tilt);
-    });
-    const orbit = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints(points),
-      new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: index === 0 ? 0.36 : 0.25 }),
-    );
-    orbitGroup.add(orbit);
-
-    const planet = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.SphereGeometry(spec.size, 16, 16),
-      new THREE.MeshBasicMaterial({ color: accent }),
-    );
-    planet.add(body);
-    if (dotTexture) {
-      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture, color: accent, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-      glow.scale.set(spec.size * 6.5, spec.size * 6.5, 1);
-      planet.add(glow);
-    }
-    orbitGroup.add(planet);
-    return { ...spec, planet };
-  });
-
-  const pulse = new THREE.Mesh(
-    new THREE.RingGeometry(0.62, 0.635, 64),
-    new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.35, side: THREE.DoubleSide }),
-  );
-  scene.add(pulse);
-
-  const resize = () => {
-    const { width, height } = container.getBoundingClientRect();
-    if (!width || !height) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  };
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(container);
-  resize();
-
-  const interactionTarget = container.closest<HTMLElement>(".hero");
-  let pointerX = 0;
-  let pointerY = 0;
-  const trackPointer = (event: PointerEvent) => {
-    const bounds = interactionTarget?.getBoundingClientRect();
-    if (!bounds) return;
-    pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-  };
-  const resetPointer = () => {
-    pointerX = 0;
-    pointerY = 0;
-  };
-  interactionTarget?.addEventListener("pointermove", trackPointer, { passive: true });
-  interactionTarget?.addEventListener("pointerleave", resetPointer);
-
-  const clock = new THREE.Clock();
-  let frame = 0;
-  const render = () => {
-    const elapsed = clock.getElapsedTime();
-    orbiters.forEach((orbiter) => {
-      const angle = elapsed * orbiter.speed + orbiter.phase;
-      orbiter.planet.position.set(orbiter.a * Math.cos(angle), orbiter.b * Math.sin(angle), 0).applyEuler(orbiter.tilt);
-    });
-    const targetRotationY = pointerX * 0.34 + Math.sin(elapsed * 0.18) * 0.08;
-    const targetRotationX = -pointerY * 0.22 + Math.cos(elapsed * 0.15) * 0.035;
-    orbitGroup.rotation.y += (targetRotationY - orbitGroup.rotation.y) * 0.055;
-    orbitGroup.rotation.x += (targetRotationX - orbitGroup.rotation.x) * 0.055;
-    const scale = 1 + Math.sin(elapsed * 1.25) * 0.1;
-    pulse.scale.setScalar(scale);
-    pulse.material.opacity = 0.18 + Math.sin(elapsed * 1.25) * 0.08;
-    renderer.render(scene, camera);
-    frame = requestAnimationFrame(render);
-  };
-  render();
-
-  onBeforeUnmount(() => {
-    cancelAnimationFrame(frame);
-    resizeObserver.disconnect();
-    interactionTarget?.removeEventListener("pointermove", trackPointer);
-    interactionTarget?.removeEventListener("pointerleave", resetPointer);
-    scene.traverse((object) => {
-      if (object instanceof THREE.Mesh || object instanceof THREE.Line || object instanceof THREE.Sprite) {
-        object.geometry?.dispose();
-        const material = object.material;
-        if (Array.isArray(material)) material.forEach((item) => item.dispose());
-        else material?.dispose();
-      }
-    });
-    dotTexture?.dispose();
-    renderer.dispose();
-    renderer.domElement.remove();
-  });
-});
 </script>
 
 <template>
@@ -271,16 +133,7 @@ onMounted(async () => {
               <Icon name="lucide:map-pin" /> {{ t(resume.location) }}
             </div>
           </div>
-          <div class="hero-core" aria-hidden="true">
-            <div ref="heroScene" class="hero-scene" />
-            <div class="hero-orbit-system">
-              <div class="core-card">
-                <span class="core-top">SYSTEMS</span>
-                <strong>RL</strong>
-                <span class="core-bottom">DESIGN / SCALE</span>
-              </div>
-            </div>
-          </div>
+          <HeroBlackHole class="hero-core" />
         </section>
 
         <section id="cases" class="section-frame flagship-section">
@@ -288,7 +141,18 @@ onMounted(async () => {
           <div class="flagship-list">
             <article v-for="caseItem in flagshipCases" :key="caseItem.number" class="flagship-case interactive-card" @pointermove="updateCardTilt" @pointerleave="resetCardTilt">
               <div class="case-index"><span>{{ caseItem.number }}</span><small>{{ caseItem.label }}</small></div>
-              <div class="case-body"><h3>{{ t(caseItem.title) }}</h3><p>{{ t(caseItem.context) }}</p><p class="case-approach"><strong>{{ t('Подход.') }}</strong> {{ t(caseItem.approach) }}</p><div class="case-outcomes"><div v-for="outcome in caseItem.outcomes" :key="outcome.label"><strong>{{ t(outcome.value) }}</strong><span>{{ t(outcome.label) }}</span></div></div><div class="tag-list"><span v-for="tool in caseItem.tools" :key="tool">{{ t(tool) }}</span></div></div>
+              <div class="case-body">
+                <h3>{{ t(caseItem.title) }}</h3>
+                <p>{{ t(caseItem.context) }}</p>
+                <p class="case-approach"><strong>{{ t('Подход.') }}</strong> {{ t(caseItem.approach) }}</p>
+                <div class="case-outcomes">
+                  <div v-for="outcome in caseItem.outcomes" :key="outcome.label">
+                    <strong>{{ t(outcome.value) }}</strong><span>{{ t(outcome.label) }}</span>
+                  </div>
+                </div>
+                <CaseMotion v-if="caseItem.visual" :kind="caseItem.visual" />
+                <div class="tag-list"><span v-for="tool in caseItem.tools" :key="tool">{{ t(tool) }}</span></div>
+              </div>
             </article>
           </div>
         </section>

@@ -187,6 +187,7 @@ export const flagshipCases = [
   {
     number: "01",
     label: "GEOANALYTICS / DATA PLATFORM",
+    visual: "geo" as const,
     title: "Геоаналитика, которая стала работать в реальном времени",
     context:
       "Сотни миллиардов геопространственных записей. PostgreSQL + PostGIS перестали укладываться в аналитические нагрузки: индексам требовалось много места, данные плохо сжимались, а критичные запросы занимали больше часа.",
@@ -202,6 +203,7 @@ export const flagshipCases = [
   {
     number: "02",
     label: "TECHNICAL LEADERSHIP / LEGACY",
+    visual: "architecture" as const,
     title: "Миграция legacy-системы на Clean Architecture и DDD",
     context:
       "Технический лидер проекта с постоянной командой из 10 человек. Legacy-код затруднял поддержку, тестирование и предсказуемую поставку новых возможностей.",
@@ -217,6 +219,7 @@ export const flagshipCases = [
   {
     number: "03",
     label: "SYSTEM DESIGN / DELIVERY",
+    visual: "contracts" as const,
     title: "Сервисная система под сжатые сроки и ограничения",
     context:
       "Привлекался на отдельный проект как ведущий разработчик, архитектор и backend-инженер. Требовалось согласовать работу команды и спроектировать взаимодействие множества сервисов при существенных ограничениях.",

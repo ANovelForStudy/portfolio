@@ -1119,120 +1119,22 @@ html.cursor-active .cursor-ring {
   }
 }
 
-/* Hero: a centred, CSS-only planetary system with closed orbital loops. */
 .hero-solo {
-  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  position: relative;
+  grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.98fr);
   min-height: 560px;
   gap: clamp(32px, 7vw, 112px);
 }
-.hero-core {
+.hero-solo .hero-copy {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 390px);
-  aspect-ratio: 1;
-  justify-self: center;
-  overflow: visible;
-  transform: translateX(clamp(-76px, -5vw, -34px));
+  z-index: 1;
 }
-.hero-orbit-system {
+.hero-core {
+  --disk-left-bleed: clamp(100px, calc(24vw - 109px), 260px);
+  --disk-right-bleed: clamp(12px, calc((100vw - 1196px) / 2), 165px);
   position: relative;
   width: 100%;
-  height: 100%;
-  isolation: isolate;
-}
-.hero-orbit-system::before {
-  position: absolute;
-  inset: 23%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%);
-  content: "";
-}
-.hero-core .core-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: clamp(138px, 43%, 166px);
-  height: auto;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(-7deg);
-  animation: core-card-idle 7s ease-in-out infinite;
-}
-.orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 33%, var(--line));
-  border-radius: 50%;
-  transform-origin: center;
-}
-.orbit-wide {
-  width: 96%;
-  height: 55%;
-  animation: hero-orbit-clockwise 19s linear infinite;
-}
-.orbit-close {
-  width: 67%;
-  height: 82%;
-  border-color: color-mix(in srgb, var(--accent) 27%, var(--line));
-  animation: hero-orbit-counterclockwise 14s linear infinite;
-}
-.orbit-accent {
-  width: 82%;
-  height: 40%;
-  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
-  animation: hero-orbit-clockwise 25s linear infinite reverse;
-}
-.orbit-dot {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 14px 3px var(--glow);
-}
-.dot-large {
-  top: -4px;
-  left: 17%;
-  width: 8px;
-  height: 8px;
-}
-.dot-medium {
-  right: -3px;
-  bottom: 17%;
-  width: 6px;
-  height: 6px;
-}
-.dot-small {
-  width: 4px;
-  height: 4px;
-}
-.orbit-wide .dot-small {
-  right: 14%;
-  bottom: -2px;
-}
-.orbit-accent .dot-small {
-  top: 50%;
-  left: -2px;
-}
-@keyframes hero-orbit-clockwise {
-  from { transform: translate(-50%, -50%) rotate(-18deg); }
-  to { transform: translate(-50%, -50%) rotate(342deg); }
-}
-@keyframes hero-orbit-counterclockwise {
-  from { transform: translate(-50%, -50%) rotate(31deg); }
-  to { transform: translate(-50%, -50%) rotate(-329deg); }
-}
-@keyframes core-card-idle {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) rotate(-7deg);
-  }
-  50% {
-    transform: translate(-50%, calc(-50% - 8px)) rotate(-4deg);
-  }
+  aspect-ratio: 5 / 3;
 }
 .technology-card::before,
 .technology-card::after {
@@ -1271,41 +1173,61 @@ html.cursor-active .cursor-ring {
   .hero-solo {
     grid-template-columns: 1fr;
     min-height: 0;
+    row-gap: 16px;
   }
   .hero-core {
-    width: min(100%, 350px);
+    --disk-left-bleed: 0px;
+    --disk-right-bleed: 0px;
+    width: min(calc(100% + 24px), 680px);
     margin: 5px auto 25px;
-    transform: none;
-  }
-}
-@media (max-width: 560px) {
-  .hero-core {
-    width: min(100%, 300px);
+    justify-self: center;
   }
 }
 
-/* The canvas owns the orbital paths; the HTML card stays crisp above it. */
-.hero-scene {
-  position: absolute;
-  inset: -36%;
-  z-index: 1;
-  pointer-events: none;
+.light .site-shell {
+  background: radial-gradient(ellipse 70rem 37rem at 55% 2%, #fff 12%, transparent 78%);
 }
-.hero-scene canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
+.light .ambient-one {
+  opacity: .26;
 }
-.hero-orbit-system {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
+.light .hero-core {
+  --black-hole-filter: brightness(.89) saturate(.85);
 }
-.hero-orbit-system::before {
-  inset: 25%;
-  opacity: 0.75;
+.light .button-primary {
+  background: linear-gradient(145deg, #3c5bd1, #263b9d 100%);
+  border-color: #2d43a9;
+  box-shadow: 0 6px 16px #2c4aae30, inset 0 1px #ffffff38;
 }
-.hero-core .core-card {
-  z-index: 3;
+.light .button-primary:hover {
+  background: linear-gradient(145deg, #3451bc, #23368c 100%);
+}
+.light :is(.button-quiet, .icon-button, .language-placeholder) {
+  box-shadow: 0 2px 6px #243b6510, inset 0 1px #fff;
+}
+.light :is(.button-quiet, .icon-button, .language-placeholder):hover {
+  border-color: #9eaedb;
+  background: #fff;
+}
+.light :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.light .flagship-case {
+  background: linear-gradient(142deg, #fff 12%, #f5f8fe 72%, #edf2fc 100%);
+  box-shadow: 0 12px 34px #233e7020, inset 0 1px #fff;
+}
+.light .case-motion {
+  --ink: #eaf1ff;
+  --accent: #8fa9fa;
+  --accent-soft: #2b426a;
+  --line: #405478;
+  --surface: #172540;
+  --case-motion-background: radial-gradient(ellipse at 49% 44%, #223752, #14213a 80%);
+  box-shadow: inset 0 1px #ffffff16;
+}
+.light :is(.technology-card, .job-card, .team-panel, .education-card, .credential-placeholder, .spoken-card) {
+  box-shadow: 0 3px 14px #263e6510, inset 0 1px #fff;
+}
+.light .contact-section {
+  background: linear-gradient(135deg, #fff 12%, #e5edfc 100%);
 }
