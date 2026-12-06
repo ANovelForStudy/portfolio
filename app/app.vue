@@ -251,16 +251,30 @@ const closeMenu = () => {
             <h2>{{ t('Непрерывно') }}<br />{{ t('расширяю оптику.') }}</h2>
           </div>
           <div class="education-list">
-            <article v-for="item in resume.education" :key="item.year" class="education-card">
-              <time>{{ item.year }}</time>
+            <article v-for="item in resume.education" :key="item.year" class="education-row">
+              <time class="education-date">{{ item.year }}</time>
               <div>
                 <h3>{{ t(item.degree) }}</h3>
                 <p>{{ t(item.school) }}</p>
                 <span>{{ t(item.detail) }}</span>
               </div>
             </article>
-            <article class="education-card"><time>2024</time><div><h3>{{ t('Профессиональная переподготовка') }}</h3><p>{{ t('Донской государственный технический университет') }}</p><span>{{ t('Системное администрирование операционных систем с ядром Linux') }}</span></div></article>
-            <div class="credentials-grid"><article v-for="credential in credentials" :key="credential.title" class="credential-placeholder interactive-card" @pointermove="updateCardTilt" @pointerleave="resetCardTilt"><span class="card-code">{{ t(credential.kind) }} · {{ t(credential.year) }}</span><h3>{{ t(credential.title) }}</h3><p>{{ t(credential.description) }}</p><span class="pending-label">{{ t(credential.issuer) }}</span></article></div>
+            <article class="education-row">
+              <time class="education-date">2024</time>
+              <div>
+                <h3>{{ t('Профессиональная переподготовка') }}</h3>
+                <p>{{ t('Донской государственный технический университет') }}</p>
+                <span>{{ t('Системное администрирование операционных систем с ядром Linux') }}</span>
+              </div>
+            </article>
+            <article v-for="credential in credentials" :key="credential.title" class="education-row">
+              <span class="education-date">{{ t(credential.kind) }} · {{ t(credential.year) }}</span>
+              <div>
+                <h3>{{ t(credential.title) }}</h3>
+                <p>{{ t(credential.description) }}</p>
+                <span>{{ t(credential.issuer) }}</span>
+              </div>
+            </article>
           </div>
         </section>
 

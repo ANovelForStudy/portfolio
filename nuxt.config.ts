@@ -6,6 +6,10 @@ export default defineNuxtConfig({
   ui: {
     fonts: false,
   },
+  colorMode: {
+    preference: "dark",
+    fallback: "dark",
+  },
   icon: {
     provider: "none",
     fallbackToApi: false,

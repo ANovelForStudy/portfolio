@@ -587,31 +587,31 @@ h1 span,
   display: grid;
   gap: 0;
 }
-.education-card {
+.education-row {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 18px;
   padding: 0 0 26px;
   margin-bottom: 25px;
   border-bottom: 1px solid var(--line);
 }
-.education-card time {
+.education-date {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 650;
 }
-.education-card h3 {
+.education-row h3 {
   margin-bottom: 3px;
   font-size: 18px;
   letter-spacing: -0.035em;
 }
-.education-card p {
+.education-row p {
   margin-bottom: 5px;
   color: var(--muted);
   font-size: 14px;
 }
-.education-card span {
+.education-row > div > span {
   color: var(--muted);
   font-size: 12px;
 }
@@ -794,7 +794,7 @@ h1 span,
   .job-content h3 {
     font-size: 18px;
   }
-  .education-card {
+  .education-row {
     grid-template-columns: 1fr;
     gap: 4px;
   }

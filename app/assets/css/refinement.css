@@ -239,32 +239,6 @@ section[id] {
 .job-content li {
   font-size: 14px;
 }
-.credentials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-}
-.credential-placeholder {
-  border: 1px dashed var(--line);
-  border-radius: 16px;
-  padding: 24px;
-}
-.credential-placeholder h3 {
-  font-size: 18px;
-  font-weight: 550;
-}
-.credential-placeholder p,
-.pending-label {
-  font-size: 13px;
-  color: var(--muted);
-}
-.pending-label {
-  display: block;
-  margin-top: 22px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
 .spoken-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -388,8 +362,7 @@ section[id] {
   .technology-card .card-code {
     font-size: 8px;
   }
-  .skills-grid,
-  .credentials-grid {
+  .skills-grid {
     grid-template-columns: 1fr;
   }
   .spoken-grid {
@@ -974,12 +947,6 @@ html.cursor-active .cursor-ring {
 .case-body .case-approach {
   margin-bottom: 0;
 }
-.credential-placeholder {
-  border-style: solid;
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-  background: linear-gradient(145deg, var(--panel), var(--accent-soft));
-}
-
 @media (max-width: 560px) {
   .spoken-card {
     grid-template-columns: 28px minmax(0, 1fr);
@@ -1225,7 +1192,7 @@ html.cursor-active .cursor-ring {
   --case-motion-background: radial-gradient(ellipse at 49% 44%, #223752, #14213a 80%);
   box-shadow: inset 0 1px #ffffff16;
 }
-.light :is(.technology-card, .job-card, .team-panel, .education-card, .credential-placeholder, .spoken-card) {
+.light :is(.technology-card, .team-panel, .spoken-card) {
   box-shadow: 0 3px 14px #263e6510, inset 0 1px #fff;
 }
 .light .contact-section {
